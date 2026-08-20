@@ -12,6 +12,9 @@ module.exports = {
         primary: '#0f172a', // deep slate for headings
         accent: '#7c3aed', // violet accent (approx)
       },
+      fontFamily: {
+        sans: ['var(--font-geist-sans)', 'ui-sans-serif', 'system-ui'],
+      },
     },
   },
   plugins: [],
