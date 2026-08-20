@@ -1,10 +1,5 @@
-"use client";
-
 import Image from "next/image";
-
-const imgStarAboutMe = "/assets/hero-assets-Star.svg";
-const imgHualianBgTree = "/assets/aboutme-tree-right.svg";
-const imgAvatar = "/assets/aboutme-profile.svg";
+import { assets } from "@/lib/assets";
 
 const posts = [
   {
@@ -73,7 +68,7 @@ function Avatar() {
       {/* Avatar */}
       <div className="absolute inset-[15%] overflow-hidden rounded-full">
         <Image
-          src={imgAvatar}
+          src={assets.about.avatar}
           alt="iptsu avatar"
           fill
           className="object-cover"
@@ -111,12 +106,12 @@ export default function AboutMe() {
 
       {/* Right tree */}
       <div className="absolute pointer-events-none h-[200%] w-full left-[20%] top-[-30%] overflow-hidden opacity-60 mix-blend-color-burn z-0">
-        <Image src={imgHualianBgTree} alt="" fill />
+        <Image src={assets.about.tree} alt="" fill />
       </div>
 
       {/* Left tree */}
       <div className="absolute pointer-events-none h-[200%] w-full right-[20%] top-[-30%] overflow-hidden opacity-60 mix-blend-color-burn z-0">
-        <Image src={imgHualianBgTree} alt="" fill className=" -scale-x-100" />
+        <Image src={assets.about.tree} alt="" fill className=" -scale-x-100" />
       </div>
 
       {/* Introduction section */}
@@ -160,7 +155,7 @@ export default function AboutMe() {
         <div className="mt-12 px-6 text-center">
           <p className="font-inria text-3xl font-bold text-[#e8e8e8]">
             Or, you can{" "}
-            <a href="#contact" className="text-[#ffd894] underline">
+            <a href="#contact-section" className="text-[#ffd894] underline">
               follow me
             </a>{" "}
             to catch up with any updates
@@ -172,7 +167,7 @@ export default function AboutMe() {
       {stars.map((star, index) => (
         <Image
           key={index}
-          src={imgStarAboutMe}
+          src={assets.hero.star}
           alt=""
           width={star.width}
           height={star.height}

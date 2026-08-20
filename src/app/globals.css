@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-handwriting: var(--font-homemade);
-  --font-inria: var(--font-inria);
+  --font-handwriting: var(--font-homemade-family);
+  --font-inria: var(--font-inria-family);
 }
 
 html {

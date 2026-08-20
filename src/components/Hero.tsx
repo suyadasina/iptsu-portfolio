@@ -1,19 +1,6 @@
-"use client";
-
 import Image from "next/image";
-import React from "react";
-
-import Navigation from "./Navogation";
-
-const imgHeroBg = "/assets/hero-illustration-background.svg";
-const imgCloudRight = "/assets/hero-illustration-background-cloud-right.svg";
-const imgCloudLeft = "/assets/hero-illustration-background-cloud-left.svg";
-const imgHeroBgOverlay = "/assets/hero-illustration-background-overlay.svg";
-const imgHeroMain = "/assets/illustration/hero-illustration-main.svg";
-const imgHeroFlare = "/assets/hero-illustration-effect-flare.svg";
-const imgDropdownSmall = "/assets/arrow_drop_down.svg";
-// star assets (note some filenames contain spaces) - encode when used in src
-const imgStarHero = "/assets/hero-assets-Star.svg";
+import { assets } from "@/lib/assets";
+import Navigation from "./Navigation";
 
 export default function Hero() {
   return (
@@ -27,20 +14,20 @@ export default function Hero() {
       >
         <Image
           fill
-          src={imgHeroBg}
+          src={assets.hero.background}
           alt="Hero Background"
           className="absolute object-cover"
           priority
         />
         <Image
-          src={imgCloudRight}
+          src={assets.hero.cloudRight}
           alt="CloudRight"
           width={1500}
           height={1700}
           className="absolute right-0 top-0 h-auto w-[80%]"
         />
         <Image
-          src={imgCloudLeft}
+          src={assets.hero.cloudLeft}
           alt="CloudLeft"
           width={1500}
           height={1700}
@@ -48,7 +35,7 @@ export default function Hero() {
         />
         <Image
           fill
-          src={imgHeroBgOverlay}
+          src={assets.hero.overlay}
           alt="Hero Background Overlay"
           className="absolute inset-0 object-cover"
         />
@@ -58,7 +45,7 @@ export default function Hero() {
       <div className="absolute text-center h-full w-[70%] left-1/2 -translate-x-1/2 overflow-hidden">
         <Image
           fill
-          src={imgHeroMain}
+          src={assets.hero.main}
           alt="hero illustration"
           className="object-contain"
           style={{ top: 80 }}
@@ -70,7 +57,7 @@ export default function Hero() {
       <div className="absolute " style={{ width: "100%", height: "100%" }}>
         <Image
           fill
-          src={imgHeroFlare}
+          src={assets.hero.flare}
           alt=""
           className="absolute object-cover"
         />
@@ -171,7 +158,7 @@ export default function Hero() {
             view more
           </span>
           <Image
-            src={imgDropdownSmall}
+            src={assets.dropdown}
             alt=""
             style={{ width: 24, height: 24 }}
             width={24}
@@ -184,7 +171,7 @@ export default function Hero() {
       <Image
         width={24}
         height={24}
-        src={encodeURI(imgStarHero)}
+        src={assets.hero.star}
         alt=""
         className="absolute"
         style={{ left: 301, top: 760, width: 59, height: 59 }}
@@ -192,7 +179,7 @@ export default function Hero() {
       <Image
         width={24}
         height={24}
-        src={encodeURI(imgStarHero)}
+        src={assets.hero.star}
         alt=""
         className="absolute"
         style={{ left: 155, top: 640, width: 35, height: 35 }}
@@ -200,7 +187,7 @@ export default function Hero() {
       <Image
         width={24}
         height={24}
-        src={encodeURI(imgStarHero)}
+        src={assets.hero.star}
         alt=""
         className="absolute"
         style={{ left: 98, top: 900, width: 35, height: 35 }}
@@ -208,7 +195,7 @@ export default function Hero() {
       <Image
         width={24}
         height={24}
-        src={encodeURI(imgStarHero)}
+        src={assets.hero.star}
         alt=""
         className="absolute"
         style={{ right: 187, top: 690, width: 59, height: 59 }}
@@ -216,7 +203,7 @@ export default function Hero() {
       <Image
         width={24}
         height={24}
-        src={encodeURI(imgStarHero)}
+        src={assets.hero.star}
         alt=""
         className="absolute"
         style={{ right: 379, top: 840, width: 35, height: 35 }}
@@ -224,7 +211,7 @@ export default function Hero() {
       <Image
         width={24}
         height={24}
-        src={encodeURI(imgStarHero)}
+        src={assets.hero.star}
         alt=""
         className="absolute"
         style={{ right: 128, top: 960, width: 35, height: 35 }}

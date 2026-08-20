@@ -1,8 +1,8 @@
-import Hero from "../components/Hero";
-import AboutMe from "../components/AboutMe";
-import Commission from "../components/Commission";
-import Explore from "../components/Explore";
-import Contact from "../components/Contact";
+import AboutMe from "@/components/AboutMe";
+import Commission from "@/components/Commission";
+import Contact from "@/components/Contact";
+import Explore from "@/components/Explore";
+import Hero from "@/components/Hero";
 
 export default function Home() {
   return (

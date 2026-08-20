@@ -1,30 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { assets, galleryImages } from "@/lib/assets";
 import { useEffect, useRef } from "react";
-
-const imgInstagram = "/assets/IG-logo.svg";
-const imgGallery1 = "/assets/gallery/imggallery1.jpg";
-const imgGallery2 = "/assets/gallery/imggallery2.jpg";
-const imgGallery3 = "/assets/gallery/imggallery3.jpg";
-const imgGallery4 = "/assets/gallery/imggallery4.jpg";
-const imgGallery5 = "/assets/gallery/imggallery5.jpg";
-const imgGallery6 = "/assets/gallery/imggallery6.jpg";
-const imgGallery7 = "/assets/gallery/imggallery7.jpg";
-const imgGallery8 = "/assets/gallery/imggallery8.jpg";
-const imgGallery9 = "/assets/gallery/imggallery9.jpg";
-
-const galleryImages = [
-  imgGallery1,
-  imgGallery2,
-  imgGallery3,
-  imgGallery4,
-  imgGallery5,
-  imgGallery6,
-  imgGallery7,
-  imgGallery8,
-  imgGallery9,
-];
 
 export default function Explore() {
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -36,25 +14,21 @@ export default function Explore() {
 
     const itemCount = galleryImages.length;
 
-    // ตำแหน่งเริ่มต้นของชุดที่ 2
     const secondSet = container.children[itemCount] as HTMLElement;
 
     if (!secondSet) return;
 
     const setWidth = secondSet.offsetLeft;
 
-    // เริ่มตรงกลาง
     container.scrollLeft = setWidth;
 
     const handleScroll = () => {
       const currentScroll = container.scrollLeft;
 
-      // ถ้าเลื่อนไปทางซ้ายมากเกินไป
       if (currentScroll < setWidth * 0.5) {
         container.scrollLeft = currentScroll + setWidth;
       }
 
-      // ถ้าเลื่อนไปทางขวามากเกินไป
       if (currentScroll > setWidth * 1.5) {
         container.scrollLeft = currentScroll - setWidth;
       }
@@ -67,7 +41,7 @@ export default function Explore() {
     };
   }, []);
   return (
-    <section className="relative w-full w-full h-[1200px] py-80">
+    <section className="relative h-[1200px] w-full py-80">
       {/* ── EXPLORE / GALLERY ── */}
 
       <div className="text-center mb-20">
@@ -87,7 +61,7 @@ export default function Explore() {
         {[...galleryImages, ...galleryImages, ...galleryImages].map(
           (src, i) => (
             <div
-              key={i}
+              key={`${src}-${i}`}
               className="relative h-[400px] w-[400px] flex-shrink-0 overflow-hidden rounded-3xl"
             >
               <Image
@@ -112,7 +86,7 @@ export default function Explore() {
           className="flex items-center gap-4 px-6 py-3 rounded-2xl transition-opacity hover:opacity-80"
           style={{ background: "rgba(255,249,195,0.2)", width: 400 }}
         >
-          <Image src={imgInstagram} alt="Instagram" width={24} height={24} />
+          <Image src={assets.social.instagram} alt="Instagram" width={24} height={24} />
           <span
             className="text-2xl"
             style={{

@@ -1,16 +1,5 @@
-"use client";
-
 import Image from "next/image";
-
-const imgGlowOrange = "/assets/cms-ellipse.svg";
-const imgTreeCorner = "/assets/cms-tree.svg";
-const imgCommissionTable = "/assets/cms-rate.svg";
-const imgSample1 = "/assets/sample/sample1.jpg";
-const imgSample2 = "/assets/sample/sample2.jpg";
-const imgSample3 = "/assets/sample/sample3.jpg";
-const imgSample4 = "/assets/sample/sample4.jpg";
-const imgSample5 = "/assets/sample/sample5.jpg";
-const imgSample6 = "/assets/sample/sample6.jpg";
+import { assets, sampleImages } from "@/lib/assets";
 
 const cornerTrees = [
   {
@@ -36,17 +25,17 @@ export default function Commission() {
     <section id="howtocommission" className="relative h-[2000px] w-full my-10 ">
       {/* Background ellipse */}
       <div className="absolute pointer-events-none h-[120%] w-[120%] top-[65%] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-[#36363d] z-0">
-        <Image src={imgGlowOrange} fill alt="ellipse-bg" />
+        <Image src={assets.commission.ellipse} fill alt="ellipse-bg" />
       </div>
 
       {/* Corner tree decorations */}
-      {cornerTrees.map((tree, i) => (
+      {cornerTrees.map((tree) => (
         <div
-          key={i}
+          key={tree.className}
           className={`pointer-events-none absolute h-[400px] w-[350px] ${tree.className}`}
         >
           <Image
-            src={imgTreeCorner}
+            src={assets.commission.tree}
             alt=""
             fill
             className="object-cover"
@@ -119,7 +108,7 @@ export default function Commission() {
       {/* Commission price table image */}
       <div className="relative my-20 h-[600px] w-[2200px] rounded-2xl translate-x-[-50%] left-[50%]">
         <Image
-          src={imgCommissionTable}
+          src={assets.commission.rate}
           fill
           alt="Commission price rate table"
         />
@@ -173,7 +162,7 @@ export default function Commission() {
             style={{ backgroundColor: "#dcd8d8" }}
           >
             <Image
-              src={imgSample1}
+              src={sampleImages[0]}
               alt="sample artwork"
               fill
               className="object-cover"
@@ -185,7 +174,7 @@ export default function Commission() {
             style={{ backgroundColor: "#dcd8d8" }}
           >
             <Image
-              src={imgSample2}
+              src={sampleImages[1]}
               alt="sample artwork"
               fill
               className="object-cover"
@@ -197,7 +186,7 @@ export default function Commission() {
             style={{ backgroundColor: "#dcd8d8" }}
           >
             <Image
-              src={imgSample3}
+              src={sampleImages[2]}
               alt="sample artwork"
               fill
               className="object-cover"
@@ -209,7 +198,7 @@ export default function Commission() {
             style={{ backgroundColor: "#dcd8d8" }}
           >
             <Image
-              src={imgSample4}
+              src={sampleImages[3]}
               alt="sample artwork"
               fill
               className="object-cover"
@@ -221,7 +210,7 @@ export default function Commission() {
             style={{ backgroundColor: "#dcd8d8" }}
           >
             <Image
-              src={imgSample5}
+              src={sampleImages[4]}
               alt="sample artwork"
               fill
               className="object-cover"
@@ -233,7 +222,7 @@ export default function Commission() {
             style={{ backgroundColor: "#dcd8d8" }}
           >
             <Image
-              src={imgSample6}
+              src={sampleImages[5]}
               alt="sample artwork"
               fill
               className="object-cover"
@@ -247,42 +236,42 @@ export default function Commission() {
             className="relative aspect-square overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            {/* <Image src={imgSample1} alt="" fill className="object-cover" /> */}
+            <Image src={sampleImages[0]} alt="sample artwork 1" fill className="object-cover" />
           </div>
 
           <div
             className="relative aspect-square overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            {/* <Image src={imgSample3} alt="" fill className="object-cover" /> */}
+            <Image src={sampleImages[2]} alt="sample artwork 3" fill className="object-cover" />
           </div>
 
           <div
             className="relative aspect-square overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            {/* <Image src={imgSample6} alt="" fill className="object-cover" /> */}
+            <Image src={sampleImages[5]} alt="sample artwork 6" fill className="object-cover" />
           </div>
 
           <div
             className="relative aspect-square overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            {/* <Image src={imgSample2} alt="" fill className="object-cover" /> */}
+            <Image src={sampleImages[1]} alt="sample artwork 2" fill className="object-cover" />
           </div>
 
           <div
             className="relative col-span-2 aspect-[1.6] overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            {/* <Image src={imgSample5} alt="" fill className="object-cover" /> */}
+            <Image src={sampleImages[4]} alt="sample artwork 5" fill className="object-cover" />
           </div>
 
           <div
             className="relative col-span-2 aspect-[1.6] overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            {/* <Image src={imgSample4} alt="" fill className="object-cover" /> */}
+            <Image src={sampleImages[3]} alt="sample artwork 4" fill className="object-cover" />
           </div>
         </div>
       </div>

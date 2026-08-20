@@ -1,14 +1,5 @@
-"use client";
-
 import Image from "next/image";
-
-const imgHualian = "/assets/illustration/contact-illustration-main.svg";
-const imgStar = "/assets/hero-assets-Star.svg";
-const imgX = "/assets/X-logo.svg";
-const imgInstagram = "/assets/IG-logo.svg";
-const imgMail = "/assets/EMAIL-logo.svg";
-const imgHeroFlare = "/assets/hero-illustration-effect-flare.svg";
-const imgTree = "/assets/bg-tree.svg";
+import { assets } from "@/lib/assets";
 
 export default function Contact() {
   return (
@@ -18,7 +9,7 @@ export default function Contact() {
         className="absolute pointer-events-none left-0 -bottom-10 "
         style={{ width: "100%", height: "100%" }}
       >
-        <Image src={imgHeroFlare} alt="" fill className=" object-cover" />
+        <Image src={assets.hero.flare} alt="" fill className=" object-cover" />
       </div>
 
       {/* tree */}
@@ -26,7 +17,7 @@ export default function Contact() {
         className="absolute pointer-events-none left-0 -bottom-10  opacity-30"
         style={{ width: "100%", height: 1500 }}
       >
-        <Image src={imgTree} alt="" fill className=" object-cover" />
+        <Image src={assets.contact.tree} alt="" fill className=" object-cover" />
       </div>
 
       {/* Hualian character illustration */}
@@ -35,7 +26,7 @@ export default function Contact() {
         style={{ width: 800, height: 1000 }}
       >
         <Image
-          src={imgHualian}
+          src={assets.contact.illustration}
           alt="hualian character illustration"
           width={993}
           height={900}
@@ -54,14 +45,14 @@ export default function Contact() {
           style={{ marginBottom: 8 }}
         >
           <Image
-            src={imgStar}
+            src={assets.hero.star}
             alt="star"
             width={24}
             height={24}
             className="absolute right-5 top-10"
           />
           <Image
-            src={imgStar}
+            src={assets.hero.star}
             alt="star"
             width={38}
             height={38}
@@ -89,7 +80,7 @@ export default function Contact() {
           className="flex items-center gap-6 px-6 py-3 rounded-2xl w-full transition-opacity hover:opacity-80"
           style={{ background: "rgba(255,249,195,0.2)", width: 400 }}
         >
-          <Image src={imgX} alt="X/Twitter" width={24} height={24} />
+          <Image src={assets.social.x} alt="X/Twitter" width={24} height={24} />
           <span
             style={{
               fontWeight: 600,
@@ -109,7 +100,7 @@ export default function Contact() {
           className="flex items-center gap-6 px-6 py-3 rounded-2xl w-full transition-opacity hover:opacity-80"
           style={{ background: "rgba(255,249,195,0.2)", width: 400 }}
         >
-          <Image src={imgInstagram} alt="Instagram" width={24} height={24} />
+          <Image src={assets.social.instagram} alt="Instagram" width={24} height={24} />
           <span
             style={{
               fontWeight: 600,
@@ -138,7 +129,7 @@ export default function Contact() {
           className="flex items-center gap-6 px-6 py-3 rounded-2xl transition-opacity hover:opacity-80"
           style={{ background: "rgba(255,249,195,0.2)", width: 400 }}
         >
-          <Image src={imgMail} alt="email" width={24} height={24} />
+          <Image src={assets.social.email} alt="email" width={24} height={24} />
           <span
             style={{
               fontWeight: 600,
