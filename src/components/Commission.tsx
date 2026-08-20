@@ -22,9 +22,12 @@ const cornerTrees = [
 
 export default function Commission() {
   return (
-    <section id="howtocommission" className="relative h-[2000px] w-full my-10 ">
+    <section
+      id="howtocommission"
+      className="relative z-10 min-h-[2050px] w-full overflow-visible py-10 sm:min-h-[2200px] lg:h-[2000px] lg:py-0"
+    >
       {/* Background ellipse */}
-      <div className="absolute pointer-events-none h-[120%] w-[120%] top-[65%] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-[#36363d] z-0">
+      <div className="pointer-events-none absolute left-1/2 top-[10%] z-0 h-[200vw] w-[200vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] sm:top-[56%] lg:top-[52%] xl:top-[70%]">
         <Image src={assets.commission.ellipse} fill alt="ellipse-bg" />
       </div>
 
@@ -32,12 +35,13 @@ export default function Commission() {
       {cornerTrees.map((tree) => (
         <div
           key={tree.className}
-          className={`pointer-events-none absolute h-[400px] w-[350px] ${tree.className}`}
+          className={`pointer-events-none absolute h-[220px] w-[190px] sm:h-[300px] sm:w-[260px] lg:h-[400px] lg:w-[350px] ${tree.className}`}
         >
           <Image
             src={assets.commission.tree}
             alt=""
             fill
+            sizes="(max-width: 640px) 190px, (max-width: 1024px) 260px, 350px"
             className="object-cover"
             style={{
               transform: tree.transform,
@@ -47,14 +51,10 @@ export default function Commission() {
       ))}
 
       {/* curved arc text "If you want to commission me..." */}
-      <div
-        className="relative text-center"
-        style={{ marginBottom: 16, height: 60 }}
-      >
+      <div className="relative mb-4 h-12 text-center sm:h-[60px]">
         <svg
           viewBox="0 0 900 80"
-          className="mx-auto"
-          style={{ width: 900, overflow: "visible" }}
+          className="mx-auto w-full max-w-[900px] overflow-visible"
         >
           <path id="arc" d="M 50 60 Q 450 -20 850 60" fill="none" />
           <text
@@ -72,20 +72,19 @@ export default function Commission() {
       </div>
 
       {/* "This is" + "How to Make Commission" */}
-      <div className="relative text-center mt-50  ">
+      <div className="relative mt-24 text-center sm:mt-40 lg:mt-50">
         <p
-          className="text-5xl left-[40%] top-[-16%] -translate-x-1/2 absolute"
+          className="absolute left-1/2 top-[-24%] -translate-x-1/2 text-3xl sm:top-[-16%] sm:text-5xl lg:left-[40%]"
           style={{
             color: "#2f2f32",
           }}
         >
           This is
         </p>
-        <div className="flex flex-col  gap-8">
+        <div className="flex flex-col gap-4 sm:gap-8">
           <p
-            className="font-handwriting ml-40"
+            className="font-handwriting ml-10 text-[46px] sm:ml-40 sm:text-[68px]"
             style={{
-              fontSize: 68,
               color: "#2f2f32",
               lineHeight: 1.1,
             }}
@@ -93,9 +92,8 @@ export default function Commission() {
             How to
           </p>
           <p
-            className="font-handwriting"
+            className="font-handwriting text-[46px] sm:text-[68px]"
             style={{
-              fontSize: 68,
               color: "#2f2f32",
               lineHeight: 1.1,
             }}
@@ -106,26 +104,24 @@ export default function Commission() {
       </div>
 
       {/* Commission price table image */}
-      <div className="relative my-20 h-[600px] w-[2200px] rounded-2xl translate-x-[-50%] left-[50%]">
+      <div className="relative left-1/2 my-12 h-[230px] w-[calc(100%-2rem)] -translate-x-1/2 rounded-2xl sm:my-20 sm:h-[400px] sm:w-[calc(100%-4rem)] lg:h-[600px] lg:w-[2200px]">
         <Image
           src={assets.commission.rate}
           fill
+          sizes="100vw"
           alt="Commission price rate table"
         />
       </div>
 
       {/* Read Work Conditions button */}
-      <div
-        className="relative flex justify-center"
-        style={{ marginBottom: 120 }}
-      >
+      <div className="relative mb-16 flex justify-center">
         <button
           type="button"
-          className="px-6 py-4 rounded-2xl transition-opacity hover:opacity-80"
-          style={{ background: "rgba(254, 254, 254, 0.2)", minWidth: 453 }}
+          className="w-[calc(100%-2rem)] max-w-[453px] rounded-2xl px-4 py-3 transition-opacity hover:opacity-80 sm:px-6 sm:py-4"
+          style={{ background: "rgba(254, 254, 254, 0.2)" }}
         >
           <span
-            className="text-3xl"
+            className="text-xl sm:text-3xl"
             style={{
               fontWeight: 700,
               color: "#fff",
@@ -137,17 +133,12 @@ export default function Commission() {
       </div>
 
       {/* Sample heading */}
-      <div
-        id="myarts"
-        className="relative text-center"
-        style={{ marginBottom: 10 }}
-      >
+      <div id="myarts" className="relative mb-2 text-center">
         <p
-          className="font-handwriting"
           style={{
-            fontSize: 68,
             color: "#ffd894",
           }}
+          className="font-handwriting text-[52px] sm:text-[68px]"
         >
           Sample
         </p>
@@ -156,7 +147,7 @@ export default function Commission() {
       {/* Sample artwork collage */}
       <div className="relative mx-auto w-full max-w-[900px]">
         {/* Desktop */}
-        <div className="relative hidden h-[620px] md:block">
+        <div className="relative hidden h-[620px] lg:block">
           <div
             className="absolute left-[-100] top-0 h-[300px] w-[300px] overflow-hidden rounded-3xl"
             style={{ backgroundColor: "#dcd8d8" }}
@@ -165,6 +156,7 @@ export default function Commission() {
               src={sampleImages[0]}
               alt="sample artwork"
               fill
+              sizes="(max-width: 1024px) 50vw, 400px"
               className="object-cover"
             />
           </div>
@@ -177,6 +169,7 @@ export default function Commission() {
               src={sampleImages[1]}
               alt="sample artwork"
               fill
+              sizes="(max-width: 1024px) 50vw, 400px"
               className="object-cover"
             />
           </div>
@@ -189,6 +182,7 @@ export default function Commission() {
               src={sampleImages[2]}
               alt="sample artwork"
               fill
+              sizes="(max-width: 1024px) 50vw, 400px"
               className="object-cover"
             />
           </div>
@@ -201,6 +195,7 @@ export default function Commission() {
               src={sampleImages[3]}
               alt="sample artwork"
               fill
+              sizes="(max-width: 1024px) 50vw, 400px"
               className="object-cover"
             />
           </div>
@@ -213,6 +208,7 @@ export default function Commission() {
               src={sampleImages[4]}
               alt="sample artwork"
               fill
+              sizes="(max-width: 1024px) 50vw, 400px"
               className="object-cover"
             />
           </div>
@@ -225,53 +221,90 @@ export default function Commission() {
               src={sampleImages[5]}
               alt="sample artwork"
               fill
+              sizes="(max-width: 1024px) 50vw, 400px"
               className="object-cover"
             />
           </div>
         </div>
 
         {/* Mobile */}
-        <div className="grid grid-cols-2 gap-3 px-4 md:hidden">
+        <div className="grid grid-cols-2 gap-3 px-4 lg:hidden">
           <div
             className="relative aspect-square overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            <Image src={sampleImages[0]} alt="sample artwork 1" fill className="object-cover" />
+            <Image
+              src={sampleImages[0]}
+              alt="sample artwork 1"
+              fill
+              sizes="(max-width: 1024px) 50vw, 400px"
+              className="object-cover"
+            />
           </div>
 
           <div
             className="relative aspect-square overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            <Image src={sampleImages[2]} alt="sample artwork 3" fill className="object-cover" />
+            <Image
+              src={sampleImages[2]}
+              alt="sample artwork 3"
+              fill
+              sizes="(max-width: 1024px) 50vw, 400px"
+              className="object-cover"
+            />
           </div>
 
           <div
             className="relative aspect-square overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            <Image src={sampleImages[5]} alt="sample artwork 6" fill className="object-cover" />
+            <Image
+              src={sampleImages[5]}
+              alt="sample artwork 6"
+              fill
+              sizes="(max-width: 1024px) 50vw, 400px"
+              className="object-cover"
+            />
           </div>
 
           <div
             className="relative aspect-square overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            <Image src={sampleImages[1]} alt="sample artwork 2" fill className="object-cover" />
+            <Image
+              src={sampleImages[1]}
+              alt="sample artwork 2"
+              fill
+              sizes="(max-width: 1024px) 50vw, 400px"
+              className="object-cover"
+            />
           </div>
 
           <div
             className="relative col-span-2 aspect-[1.6] overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            <Image src={sampleImages[4]} alt="sample artwork 5" fill className="object-cover" />
+            <Image
+              src={sampleImages[4]}
+              alt="sample artwork 5"
+              fill
+              sizes="(max-width: 1024px) calc(100vw - 2rem), 900px"
+              className="object-cover"
+            />
           </div>
 
           <div
             className="relative col-span-2 aspect-[1.6] overflow-hidden rounded-2xl"
             style={{ backgroundColor: "#dcd8d8" }}
           >
-            <Image src={sampleImages[3]} alt="sample artwork 4" fill className="object-cover" />
+            <Image
+              src={sampleImages[3]}
+              alt="sample artwork 4"
+              fill
+              sizes="(max-width: 1024px) calc(100vw - 2rem), 900px"
+              className="object-cover"
+            />
           </div>
         </div>
       </div>

@@ -10,32 +10,46 @@ const navigationItems = [
 
 export default function Navigation() {
   return (
-    <nav className="absolute top-5 left-0 right-0 z-50 flex items-center justify-center gap-8 px-8 py-5">
-      <Image src={assets.logo} alt="iptsu logo" width={120} height={60} />
+    <nav className="absolute z-60 left-0 right-0 top-3 z-50 flex items-center justify-start gap-2 overflow-x-auto px-4 py-3 sm:top-5 sm:gap-4 sm:px-6 sm:py-5 lg:justify-center lg:gap-8 lg:px-8">
+      <div className="relative h-9 w-[72px] shrink-0 sm:h-12 sm:w-24 lg:h-[60px] lg:w-[120px]">
+        <Image
+          src={assets.logo}
+          alt="iptsu logo"
+          fill
+          sizes="(max-width: 640px) 72px, (max-width: 1024px) 96px, 120px"
+          className="object-contain"
+        />
+      </div>
       {navigationItems.map((item) => (
         <a
           key={item.href}
           href={item.href}
-          className="px-4 py-2 text-2xl font-bold whitespace-nowrap transition-opacity hover:opacity-70"
-          style={{ color: "#f0d9bf", fontSize: 20 }}
+          className="shrink-0 whitespace-nowrap px-2 py-2 text-[13px] font-bold transition-opacity hover:opacity-70 sm:px-3 sm:text-base lg:px-4 lg:text-xl"
+          style={{ color: "#f0d9bf" }}
         >
           {item.label}
         </a>
       ))}
-      <div className="flex items-center px-4 py-2 gap-2">
+      <div className="flex shrink-0 items-center gap-1 px-2 py-2 sm:gap-2 sm:px-3 lg:px-4">
         <span
-          className="text-2xl font-bold whitespace-nowrap"
-          style={{ color: "#f0d9bf", fontSize: 20 }}
+          className="whitespace-nowrap text-[13px] font-bold sm:text-base lg:text-xl"
+          style={{ color: "#f0d9bf" }}
         >
           Language :
         </span>
         <span
-          className="text-2xl font-bold"
-          style={{ color: "#f0d9bf", fontSize: 20 }}
+          className="text-[13px] font-bold sm:text-base lg:text-xl"
+          style={{ color: "#f0d9bf" }}
         >
           ENG
         </span>
-        <Image src={assets.dropdown} alt="Dropdown" width={24} height={24} />
+        <Image
+          src={assets.dropdown}
+          alt="Dropdown"
+          width={24}
+          height={24}
+          className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6"
+        />
       </div>
     </nav>
   );

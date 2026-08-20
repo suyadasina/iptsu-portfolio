@@ -8,16 +8,39 @@
 html {
   scroll-behavior: smooth;
   overscroll-behavior: none;
+  overflow-x: clip;
 }
 
 body {
   background-color: #36363d;
   color: #e8e8e8;
   font-family: var(--font-inria);
-  overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
 }
 
 ::-webkit-scrollbar {
   width: 0px;
+}
+
+.handwriting-reveal {
+  clip-path: inset(0 100% 0 0);
+  animation: handwriting-reveal 2s ease-out forwards;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
 }
